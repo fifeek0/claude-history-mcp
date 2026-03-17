@@ -9,3 +9,15 @@ obj/
 /packages/
 riderModule.iml
 /_ReSharper.Caches/
+.DS_Store
+.idea/
+sqldata/
+sqldata_backup/
+sqllogs/
+*.bak
+license.flf
+restore_prod.sql
+wyniki_prod.txt
+wyniki_dev.txt
+raport_porownanie_baz.md
+data-*/
