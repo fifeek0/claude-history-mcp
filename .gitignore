@@ -4,3 +4,8 @@ history.db-wal
 __pycache__/
 *.pyc
 .venv/
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
