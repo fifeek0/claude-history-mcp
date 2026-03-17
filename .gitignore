@@ -1,0 +1,6 @@
+history.db
+history.db-shm
+history.db-wal
+__pycache__/
+*.pyc
+.venv/
