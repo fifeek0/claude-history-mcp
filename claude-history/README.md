@@ -5,7 +5,10 @@ MCP server for searching and browsing Claude conversation history. Ingests expor
 ## Features
 
 - **Full-text search** across all conversation messages (FTS5 with `AND`, `OR`, `NOT`, phrase support)
+- **FTS5 query escaping** — safely handles dots and special characters in search queries
 - **Dynamic topic discovery** — clusters conversations into topics using TF-IDF + KMeans
+- **Project & user ingestion** — imports projects, docs, and users; matches conversations to projects by keyword overlap
+- **Reranker** — re-ranks search results by FTS relevance, recency, name match, density, and project-doc boost
 - **Language detection** — heuristic Polish/English detection
 - **Paginated browsing** — by topic, date, or size
 - **Conversation summaries** — quick overview with first/last human message
@@ -19,6 +22,9 @@ MCP server for searching and browsing Claude conversation history. Ingests expor
 | `browse_conversations` | Browse by topic, date, or size |
 | `get_conversation_messages` | Get full conversation with pagination |
 | `conversation_summary` | Quick stats and first/last message |
+| `list_all_projects` | List projects with doc/conversation counts |
+| `get_project_details` | Project details with doc metadata |
+| `search_project_documentation` | Full-text search across project docs |
 
 ## Setup
 
@@ -33,7 +39,7 @@ uv run python -m claude_history.ingest <path-to-data-directory>
 uv run python -m claude_history
 ```
 
-The data directory should contain a `conversations.json` file (Claude export format).
+The data directory should contain `conversations.json` (required) and optionally `users.json` and `projects.json` (Claude export format).
 
 ## Testing
 
@@ -49,11 +55,8 @@ uv run pytest tests/ -v
 
 - `tests/test_classify.py` — language detection and auto-naming
 - `tests/test_topics_unit.py` — topic clustering unit tests
-- `tests/test_topics_integration.py` — cohort coherence tests on real data
-
-### Known issues
-
-- **ERP/NAV cohort splits across topics** — Polish stop words ("na", "mam", "nie") dominate TF-IDF features, causing ERP conversations to scatter. Adding Polish stop words to the vectorizer is a planned follow-up.
+- `tests/test_rank.py` — reranker unit tests
+- `tests/test_topics_integration.py` — cohort coherence tests on synthetic data
 
 ## Architecture
 
@@ -65,4 +68,5 @@ src/claude_history/
   ingest.py      # JSON → SQLite ingestion with topic discovery
   classify.py    # Language detection, auto-naming
   topics.py      # TF-IDF + KMeans topic clustering
+  rank.py        # Reranker (FTS + recency + name match)
 ```
